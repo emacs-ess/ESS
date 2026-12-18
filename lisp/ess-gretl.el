@@ -1,6 +1,6 @@
 ;; ess-gretl.el --- ESS gretl mode and inferior interaction  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2012-2022 Free Software Foundation, Inc.
+;; Copyright (C) 2012-2026 Free Software Foundation, Inc.
 ;; Author: Ahmadou Dicko, Spinu Vitalie and Allin Cottrell
 ;; Maintainer: ESS Core Team <ESS-core@r-project.org>
 ;; Created: 01-10-2012 (ESS 12.09)
@@ -276,8 +276,8 @@ parenthetical grouping.")
 	 'font-lock-variable-name-face)
    ;; Fontify all function declarations.
    (list gretl-function-header-regexp
-	 '(1 font-lock-keyword-face)
-	 '(3 font-lock-function-name-face nil t)))
+	 '(1 'font-lock-keyword-face)
+	 '(3 'font-lock-function-name-face nil t)))
   "Additional Gretl expressions to highlight.")
 
 

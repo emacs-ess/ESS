@@ -1,6 +1,6 @@
 ;; ess-rd.el --- Support for editing R documentation (Rd) source  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1997-2025 Free Software Foundation, Inc.
+;; Copyright (C) 1997-2026 Free Software Foundation, Inc.
 ;; Author: KH <Kurt.Hornik@ci.tuwien.ac.at>
 ;; Created: 25 July 1997
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
@@ -165,9 +165,9 @@ All Rd mode abbrevs start with a grave accent (`)."
             "\\>\\)")
     'font-lock-keyword-face)
    '("^#\\(ifn?def\\)\\s-+\\(\\sw+\\)"
-     (1 font-lock-builtin-face)
-     (2 font-lock-variable-name-face nil t))
-   '("^#\\(endif\\)" 1 font-lock-builtin-face))
+     (1 'font-lock-builtin-face)
+     (2 'font-lock-variable-name-face nil t))
+   '("^#\\(endif\\)" 1 'font-lock-builtin-face))
   "Additional Rd expressions to highlight.")
 
 (defvar Rd-indent-level 2
@@ -331,7 +331,7 @@ the following to your Emacs configuration file:
 
 (defun Rd-mode-indent-line ()
   "Indent current line as Rd source."
-  (when-let ((ic (Rd-mode-calculate-indent))
+  (when-let* ((ic (Rd-mode-calculate-indent))
              (rp (- (current-column) (current-indentation))))
     (when (< ic 0)
       (error "Unmatched parenthesis"))

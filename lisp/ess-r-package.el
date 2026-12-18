@@ -1,6 +1,6 @@
 ;;; ess-r-package.el --- Package development mode for R.  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2011-2022 Free Software Foundation, Inc.
+;; Copyright (C) 2011-2026 Free Software Foundation, Inc.
 ;; Author: Lionel Henry, Vitalie Spinu
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
 
@@ -182,7 +182,7 @@ return all physically present directories."
 DIR defaults to the current buffer's file name (if non-nil) or
 `default-directory'. Root is determined by locating
 `ess-r-package-root-file'."
-  (when-let ((path (cond
+  (when-let* ((path (cond
                     (dir)
                     ((buffer-file-name)
                      (file-name-directory (buffer-file-name)))
@@ -393,7 +393,7 @@ With prefix argument ARG, run tests on current file only."
 Respects `ess-save-silently', which see."
   (let ((cur-proj ess-r-package--info-cache))
     (dolist (buf (buffer-list))
-      (when-let ((file (buffer-file-name buf))
+      (when-let* ((file (buffer-file-name buf))
                  (buf-proj (buffer-local-value 'ess-r-package--info-cache buf)))
         (when (equal cur-proj buf-proj)
           (ess-save-file file))))))

@@ -1,6 +1,6 @@
 ;;; ess-r-xref.el --- An xref backend for R. -*- lexical-binding: t -*-
 
-;; Copyright (C) 2018-2020 Free Software Foundation, Inc.
+;; Copyright (C) 2018-2026 Free Software Foundation, Inc.
 ;; Author: Aaron Jacobs
 ;; Created: 21 January 2018
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
@@ -54,11 +54,11 @@ srcrefs point to temporary locations."
   'ess-r)
 
 (cl-defmethod xref-backend-identifier-at-point ((_backend (eql ess-r)))
-  (when-let ((sym (ess-symbol-at-point)))
+  (when-let* ((sym (ess-symbol-at-point)))
     (symbol-name sym)))
 
 (cl-defmethod xref-backend-definitions ((_backend (eql ess-r)) symbol)
-  (when-let ((xref (ess-r-xref--xref symbol)))
+  (when-let* ((xref (ess-r-xref--xref symbol)))
     (list xref)))
 
 (cl-defmethod xref-backend-apropos ((_backend (eql ess-r)))
@@ -118,7 +118,7 @@ DEFAULT-PKG is the name of the package where presumably SYMBOL is located."
 
 (defun ess-r-xref--xref (symbol)
   "Create an xref for the source file reference of R symbol SYMBOL."
-  (when-let ((ref (ess-r-xref--srcref symbol)))
+  (when-let* ((ref (ess-r-xref--srcref symbol)))
     (let ((file (nth 0 ref))
           (line (nth 1 ref))
           (col  (nth 2 ref)))
@@ -136,7 +136,7 @@ DEFAULT-PKG is the name of the package where presumably SYMBOL is located."
              (xref-make symbol (xref-make-file-location file line col)))))
        ;; 3) Real file from the R's working directory
        (unless (file-name-absolute-p file)
-         (when-let ((wdir (car (ess-get-words-from-vector ess-getwd-command))))
+         (when-let* ((wdir (car (ess-get-words-from-vector ess-getwd-command))))
            (let ((file (expand-file-name file wdir)))
              (when (file-readable-p file)
                (xref-make symbol (xref-make-file-location file line col))))))
@@ -145,7 +145,7 @@ DEFAULT-PKG is the name of the package where presumably SYMBOL is located."
          (xref-make symbol (xref-make-file-location file line col)))
        ;; 5) Temporary sources - truncate and locate in ess-r-package-library-paths
        (when (string-match "/\\([^/]+\\)/\\(R/.*\\)$" file)
-         (when-let ((pkg-file (ess-r-xref--pkg-srcfile
+         (when-let* ((pkg-file (ess-r-xref--pkg-srcfile
                                symbol (match-string 2 file) (match-string 1 file))))
            (xref-make symbol (xref-make-file-location
                               (expand-file-name pkg-file) line col))))))))

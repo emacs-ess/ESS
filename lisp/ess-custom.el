@@ -2154,7 +2154,7 @@ internal variable.")
 
 (defvar ess-S-fl-keyword:fun-defs
   (cons ess-S-function-name-regexp
-        '(1 font-lock-function-name-face t))
+        '(1 'font-lock-function-name-face t))
   "Font-lock function definitions keyword.")
 
 (defvar ess-S-fl-keyword:keywords
@@ -2195,7 +2195,7 @@ See `ess-R-modifiers' for the list of modifiers.")
 
 (defvar ess-R-fl-keyword:fun-defs
   '(eval . (cons ess-R-function-name-regexp
-                 '(1 font-lock-function-name-face nil)))
+                 '(1 'font-lock-function-name-face nil)))
   "Font-lock keyword for function names in function definitions.
 When this keyword is on, function names on the left hand side of
 <- are highlighted with `font-lock-function-name-face'.")
@@ -2489,6 +2489,7 @@ Created for each process."
 
 (defcustom ess-write-to-dribble t
   "Non-nil means write to `ess-dribble-buffer'.
+
 See also `ess-verbose'."
   :group 'ess-proc
   :type 'boolean

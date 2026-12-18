@@ -1,6 +1,6 @@
 ;;; ess-utils.el --- General Emacs utility functions used by ESS  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1998-2022 Free Software Foundation, Inc.
+;; Copyright (C) 1998-2026 Free Software Foundation, Inc.
 ;; Author: Martin Maechler <maechler@stat.math.ethz.ch>
 ;; Created: 9 Sept 1998
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
@@ -1048,8 +1048,10 @@ the user is queried.
 Note that setting the default to t may not be a good idea when you edit
 binary files!")
 
-;;; MM: Newer Emacsen now have  delete-trailing-whitespace
-;;; --  but no customization like  nuke-trailing-whitespace-p ..
+;; Emacs 21.1 and newer has  delete-trailing-whitespace
+;;            but no customization like  nuke-trailing-whitespace-p
+;; TODO: We should  s/nuke/delete/  but would need to
+;; *keep but deprecate* nuke-trailing-whitespace-p 
 (defun ess-nuke-trailing-whitespace ()
   "Nuke all trailing whitespace in the buffer.
 Whitespace in this case is just spaces or tabs. This is a useful

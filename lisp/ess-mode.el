@@ -1,6 +1,6 @@
 ;;; ess-mode.el -- Emacs Speaks Statistics root mode.  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1994-2022 Free Software Foundation, Inc.
+;; Copyright (C) 1994-2026 Free Software Foundation, Inc.
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
 
 ;; This file is part of GNU Emacs.
@@ -297,9 +297,9 @@ Furthermore, \\[ess-set-style] command enables you to set up predefined ess-mode
 indentation style. See `ess-style-alist' for predefined styles."
   :group 'ess
   ;; TODO: get rid of these and rely on modes to set variables properly
-  (when-let ((alist (buffer-local-value 'ess-local-customize-alist (current-buffer))))
+  (when-let* ((alist (buffer-local-value 'ess-local-customize-alist (current-buffer))))
     (ess-setq-vars-local alist))
-  (when-let ((alist ess-mode-editing-alist))
+  (when-let* ((alist ess-mode-editing-alist))
     (ess-setq-vars-local alist))
   ;; Keep <tabs> out of the code.
   (setq-local indent-tabs-mode nil)

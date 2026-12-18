@@ -1,6 +1,6 @@
 ;;; ess-bugs-d.el --- ESS[BUGS] dialect  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2008-2022 Free Software Foundation, Inc.
+;; Copyright (C) 2008-2026 Free Software Foundation, Inc.
 
 ;; Author: Rodney Sparapani
 ;; Maintainer: ESS-help <ess-help@r-project.org>
@@ -53,10 +53,10 @@
 (defvar ess-bugs-font-lock-keywords
   (list
    ;; .bug files
-   (cons "#.*\n"                        font-lock-comment-face)
+   (cons "#.*\n" 'font-lock-comment-face)
 
    (cons "^[ \t]*\\(model\\|var\\)\\>"
-         font-lock-keyword-face)
+        'font-lock-keyword-face)
 
    (cons (concat "\\<d\\(bern\\|beta\\|bin\\|binom\\|"
                  "car_normal\\|car_proper\\|cat\\|chisq\\|chisqr\\|CRP\\|"
@@ -66,7 +66,7 @@
                  "mnorm\\|mt\\|multi\\|multinom\\|mvt\\|"
                  "negbin\\|nbinom\\|norm\\(mix\\)?\\|par\\|pois\\|sum\\|t\\|"
                  "unif\\|weib\\|weibull\\|\\(inv\\)?wish\\|wishart\\)[ \t\n]*(")
-         font-lock-constant-face)
+        'font-lock-constant-face)
 
    (cons (concat "\\<\\(abs\\|acos\\|acosh\\|asin\\|asinh\\|atan\\|atanh\\|"
                  "asCol\\|asRow\\|backsolve\\|besselK\\|ceiling\\|chol\\|"
@@ -81,7 +81,7 @@
                  "rank\\|ranked\\|round\\|"
                  "sd\\|sin\\|solve\\|sort\\|sqrt\\|step\\|sum\\|svd\\|"
                  "t\\|tan\\|trunc\\|T\\)[ \t\n]*(")
-         font-lock-function-name-face)
+        'font-lock-function-name-face)
 
    ;; .bmd files
    (cons (concat (regexp-opt '(
@@ -100,10 +100,10 @@
                                "sampleStats" "samplesThin"
                                "summaryClear" "summarySet" "summaryStats"
                                ) 'words) "(")
-         font-lock-function-name-face)
+        'font-lock-function-name-face)
 
    (cons (concat (regexp-opt '("Local Variables" "End") 'words) ":")
-         font-lock-keyword-face)
+        'font-lock-keyword-face)
    )
   "ESS[BUGS]: Font lock keywords."
   )

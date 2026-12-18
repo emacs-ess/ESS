@@ -1,6 +1,6 @@
 ;;; ess-r-completion.el --- R completion  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2015-2022 Free Software Foundation, Inc.
+;; Copyright (C) 2015-2026 Free Software Foundation, Inc.
 ;; Author: Vitalie Spinu
 ;; Maintainer: ESS-core <ESS-core@r-project.org>
 
@@ -54,7 +54,7 @@
 If an ESS process is not associated with the buffer, do not try
 to look up any doc strings."
   (when eldoc-mode
-    (when-let ((proc (ess-get-next-available-bg-process))
+    (when-let* ((proc (ess-get-next-available-bg-process))
                (funname (or (and ess-eldoc-show-on-symbol ;; Aggressive completion
                                  (thing-at-point 'symbol))
                             (car (ess--fn-name-start)))))
@@ -72,7 +72,7 @@ to look up any doc strings."
         (when doc
           (setq doc (ess-eldoc-docstring-format funname doc (not multiline)))
           (when (or multiline (and margs (< (length doc1) W)))
-            (setq doc1 (concat doc (propertize "  || " 'face font-lock-function-name-face)))
+            (setq doc1 (concat doc (propertize "  || " 'face 'font-lock-function-name-face)))
             (while (and margs (< (length doc1) W))
               (let ((head (pop margs)))
                 (unless (assoc head bargs)
@@ -363,7 +363,7 @@ To be used instead of ESS' completion engine for R versions >= 2.7.0."
               (let ((start (ess-symbol-start)))
                 (when start
                   (buffer-substring-no-properties start (point))))))
-    (candidates (when-let ((proc (ess-get-next-available-bg-process)))
+    (candidates (when-let* ((proc (ess-get-next-available-bg-process)))
                   (with-current-buffer (process-buffer proc)
                     (all-completions arg (ess--get-cached-completions arg)))))
     (doc-buffer (company-doc-buffer (ess-r-get-object-help-string arg)))))
@@ -380,7 +380,7 @@ To be used instead of ESS' completion engine for R versions >= 2.7.0."
                         (cons prefix (>= (length prefix)
                                          ess-company-arg-prefix-length))
                       prefix))))))
-    (candidates (when-let ((proc (ess-get-next-available-bg-process)))
+    (candidates (when-let* ((proc (ess-get-next-available-bg-process)))
                   (let* ((args (delete "..." (nth 2 (ess-function-arguments
                                                      (car ess--fn-name-start-cache) proc))))
                          (args (mapcar (lambda (a) (concat a ess-R-argument-suffix))
@@ -389,7 +389,7 @@ To be used instead of ESS' completion engine for R versions >= 2.7.0."
     ;; Displaying help for the argument in the echo area is disabled
     ;; by default for performance reasons. It causes delays or hangs (#1062).
     (meta (when (bound-and-true-p ess-r--company-meta)
-            (when-let ((proc (ess-get-next-available-bg-process)))
+            (when-let* ((proc (ess-get-next-available-bg-process)))
               (when (with-current-buffer (process-buffer proc)
                       (not (file-remote-p default-directory)))
                 ;; fixme: ideally meta should be fetched with args

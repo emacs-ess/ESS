@@ -1,6 +1,6 @@
 ;;; ess-inf.el --- Support for running S as an inferior Emacs process  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1989-2025 Free Software Foundation, Inc.
+;; Copyright (C) 1989-2026 Free Software Foundation, Inc.
 
 ;; Author: David Smith <dsmith@stats.adelaide.edu.au>
 ;; Created: 7 Jan 1994
@@ -338,7 +338,7 @@ PROC-NAME is a string representing an internal process name. If
 no project directory has been found use
 `ess-gen-proc-buffer-name:simple'. See
 `ess-gen-proc-buffer-name-function'."
-  (if-let ((p (project-current))
+  (if-let* ((p (project-current))
            (proj (ess--project-root p)))
       (format "*%s:%s*" proc-name (file-name-nondirectory
                                    (directory-file-name proj)))
@@ -351,7 +351,7 @@ PROJECT-ROOT is directory name returned by `ess--project-root' if
 defined. If no project directory has been found, use
 `ess-gen-proc-buffer-name:directory'. See
 `ess-gen-proc-buffer-name-function'."
-  (if-let ((p (project-current))
+  (if-let* ((p (project-current))
            (proj (ess--project-root p)))
       (format "*%s:%s*" proc-name (file-name-nondirectory
                                    (directory-file-name proj)))
@@ -366,10 +366,10 @@ defined. If no project directory has been found, use
 
 (defun inferior-ess-available-p (&optional proc)
   "Return non-nil if PROC is not busy."
-  (when-let ((proc (or proc (ess-get-current-process))))
+  (when-let* ((proc (or proc (ess-get-current-process))))
     (unless (process-get proc 'busy)
       (or (ess-debug-active-p proc) ; don't send empty lines in debugger
-          (when-let ((last-check (process-get proc 'last-availability-check)))
+          (when-let* ((last-check (process-get proc 'last-availability-check)))
             (time-less-p (process-get proc 'last-eval) last-check))
           (progn
             ;; Send an empty string and waiting a bit to make sure we are not busy.
@@ -645,7 +645,7 @@ process-less buffer because it was created with
                      ess-startup-directory))
                  (and ess-startup-directory-function
                       (funcall ess-startup-directory-function))
-                 (when-let ((proj (project-current)))
+                 (when-let* ((proj (project-current)))
                    (ess--project-root proj))
                  default-directory)))
     (directory-file-name dir)))
@@ -696,8 +696,8 @@ local ESS vars like `ess-local-process-name'."
   (font-lock-add-keywords
    mode
    '(("(\\(ess-with-current-buffer\\)\\s +\\(\\(\\w\\|\\s_\\)+\\)"
-      (1 font-lock-keyword-face)
-      (2 font-lock-variable-name-face)))))
+      (1 'font-lock-keyword-face)
+      (2 'font-lock-variable-name-face)))))
 
 (defun ess-get-process (&optional name use-another)
   "Return the ESS process named by NAME.
@@ -773,7 +773,7 @@ Returns the name of the process, or nil if the current buffer has none."
   "Check if the local ess process is alive.
 Return nil if current buffer has no associated process, or
 process was killed. PROC defaults to `ess-local-process-name'"
-  (when-let ((proc (or proc (ess-get-current-process))))
+  (when-let* ((proc (or proc (ess-get-current-process))))
     (process-live-p proc)))
 
 (defun ess-process-get (propname &optional proc)
@@ -931,7 +931,7 @@ it was successfully forced, throws an error otherwise."
     (get-process ess-local-process-name)))
 
 (defun ess-get-current-process-buffer ()
-  (when-let ((proc (ess-get-current-process)))
+  (when-let* ((proc (ess-get-current-process)))
     (process-buffer proc)))
 
 (defun ess-get-next-available-process (&optional dialect ignore-busy background)
@@ -1110,7 +1110,7 @@ Returns nil if TIMEOUT was reached, non-nil otherwise."
             (with-current-buffer cmd-buf
               (goto-char (point-max))
               (insert string))
-            (if-let ((info (if cmd-delim
+            (if-let* ((info (if cmd-delim
                                (ess--command-delimited-output-info cmd-buf cmd-delim)
                              (ess--command-output-info cmd-buf))))
                 (let ((new-output (ess--command-set-status proc cmd-buf info)))
@@ -1390,7 +1390,7 @@ wrapping the code into:
                                               inferior-ess-primary-prompt)))
              (format-command-alist (ess-process-get 'format-command-alist))
              (use-delimiter (alist-get 'use-delimiter format-command-alist))
-             (rich-cmd (if-let ((cmd-fun (alist-get 'fun format-command-alist)))
+             (rich-cmd (if-let* ((cmd-fun (alist-get 'fun format-command-alist)))
                            (funcall cmd-fun
                                     (ess--strip-final-newlines cmd)
                                     (cons 'output-delimiter delim))
@@ -1498,7 +1498,7 @@ wrapping the code into:
       (set-process-filter proc old-pf)
       (process-put proc 'cmd-output-delimiter nil)
       (process-put proc 'cmd-buffer nil)
-      (when-let ((pending (process-get proc 'pending-output)))
+      (when-let* ((pending (process-get proc 'pending-output)))
         (process-put proc 'pending-output nil)
         (funcall old-pf proc pending)))))
 
@@ -2259,7 +2259,7 @@ any. This makes it possible to disable background evals for a
 specific process, for instance in case it was not initialized
 properly."
   (when ess-can-eval-in-background
-    (when-let ((proc (or proc (ess-get-current-process))))
+    (when-let* ((proc (or proc (ess-get-current-process))))
       (not (process-get proc 'bg-eval-disabled)))))
 
 
@@ -3204,7 +3204,7 @@ if this is the case."
 Return t if the buffer existed and was modified, but was not
 saved. If `ess-save-silently' is non-nil, the buffer is
 saved without offering."
-  (when-let ((buff (find-buffer-visiting file)))
+  (when-let* ((buff (find-buffer-visiting file)))
     (when (and (buffer-modified-p buff)
                (or (eql ess-save-silently t)
                    (and (eql ess-save-silently 'auto)

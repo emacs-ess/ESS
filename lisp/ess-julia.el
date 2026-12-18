@@ -1,6 +1,6 @@
 ;; ess-julia.el --- ESS julia mode and inferior interaction  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2012-2022 Free Software Foundation, Inc.
+;; Copyright (C) 2012-2026 Free Software Foundation, Inc.
 ;; Author: Vitalie Spinu
 ;; Maintainer: Vitalie Spinu
 ;; Created: 02-04-2012 (ESS 12.03)
@@ -267,7 +267,7 @@ to look up any doc strings. Honors `eldoc-echo-area-use-multiline-p'."
       (when funname
         (let* ((args (copy-sequence (nth 2 (ess-function-arguments funname))))
                (W (- (window-width (minibuffer-window)) (+ 4 (length funname))))
-               (doc (concat (propertize funname 'face font-lock-function-name-face) ": ")))
+               (doc (concat (propertize funname 'face 'font-lock-function-name-face) ": ")))
           (when args
             (setq args (sort args (lambda (s1 s2)
                                     (< (length s1) (length s2)))))

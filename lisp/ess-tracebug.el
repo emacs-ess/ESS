@@ -1,4 +1,4 @@
-;; ess-tracebug.el --- Tracing and debugging facilities for ESS.  -*- lexical-binding: t; -*-
+;; ess-tracebug.el --- Tracing and debugging facilities for ESS.
 
 ;; Copyright (C) 2011-2025 Free Software Foundation, Inc.
 ;; Author: Vitalie Spinu
