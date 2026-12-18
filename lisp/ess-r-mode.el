@@ -478,7 +478,7 @@ restored when switching to a different style."
                  (ess-looking-at "<-")
                  (ess-goto-char (match-end 0))
                  (ess-looking-at "function\\b\\|\\\\" t)))
-          font-lock-function-name-face)
+          'font-lock-function-name-face)
          ((save-excursion
             (and (cdr (assq 'ess-fl-keyword:fun-calls ess-R-font-lock-keywords))
                  (ess-goto-char string-end)
@@ -487,16 +487,16 @@ restored when switching to a different style."
          ((eq (nth 3 state) ?`)
           nil)
          (t
-          font-lock-string-face)))
-    font-lock-comment-face))
+          'font-lock-string-face)))
+    'font-lock-comment-face))
 
 ;; Don't fontify backquoted symbols as strings
 (defun inferior-ess-r-font-lock-syntactic-face-function (state)
   (if (nth 3 state)
       (if (eq (nth 3 state) ?`)
           nil
-        font-lock-string-face)
-    font-lock-comment-face))
+        'font-lock-string-face)
+    'font-lock-comment-face))
 
 (defvar ess-r--non-fn-kwds
   '("in" "else" "break" "next" "repeat")
@@ -626,6 +626,7 @@ fill=TRUE); try(traceback(), silent=TRUE)})\n")
 
 (defconst ess-help-r-sec-keys-alist
   '((?a . "\\s *Arguments:")
+    (?A . "\\s *Author.s.:")
     (?d . "\\s *Description:")
     (?D . "\\s *Details:")
     (?t . "\\s *Details:")
@@ -788,7 +789,7 @@ Executed in process buffer."
 
 (defun ess-r--init-error-handler (&optional err)
   (ess-write-to-dribble-buffer "Failed to start ESSR\n")
-  (when-let ((proc (and ess-local-process-name
+  (when-let* ((proc (and ess-local-process-name
                         (get-process ess-local-process-name))))
     (process-put proc 'bg-eval-disabled t))
   (let ((msgs `("ESSR failed to start, please call `ess-r-initialize' to recover"
@@ -1368,7 +1369,7 @@ With argument UPDATE, update cached packages list."
   (let ((mirror-cmd "local({r <- getOption('repos'); r['CRAN'] <- '%s';options(repos=r)})\n"))
     (if mirror
         (ess-command (format mirror-cmd mirror))
-      (when-let ((M1 (ess-get-words-from-vector "local({out <- getCRANmirrors(local.only=TRUE); print(paste(out$Name,'[',out$URL,']', sep=''))})\n"))
+      (when-let* ((M1 (ess-get-words-from-vector "local({out <- getCRANmirrors(local.only=TRUE); print(paste(out$Name,'[',out$URL,']', sep=''))})\n"))
                  (mirror (ess-completing-read "Choose CRAN mirror" M1 nil t))
                  (url (car (cl-member mirror M1 :test #'string=))))
         (setq ess--CRAN-mirror (progn (string-match "\\(.*\\)\\[\\(.*\\)\\]$" url)
@@ -1493,10 +1494,10 @@ attached packages."
         (let ((cur-env (ess-r-get-evaluation-env)))
           (setq ess-r-evaluation-env nil)
           (delq 'ess-r--evaluation-env-mode-line ess--local-mode-line-process-indicator)
-          (message (format "Evaluation in %s disabled" (propertize cur-env 'face font-lock-function-name-face))))
+          (message (format "Evaluation in %s disabled" (propertize cur-env 'face 'font-lock-function-name-face))))
       (setq ess-r-evaluation-env env)
       (add-to-list 'ess--local-mode-line-process-indicator 'ess-r--evaluation-env-mode-line t)
-      (message (format "Evaluating in %s" (propertize env 'face font-lock-function-name-face))))
+      (message (format "Evaluating in %s" (propertize env 'face 'font-lock-function-name-face))))
     (force-mode-line-update)))
 
 (defvar-local ess-r--evaluation-env-mode-line
@@ -1790,7 +1791,7 @@ Then run `inferior-ess-r-reload-hook'."
 (defun ess-r-indent-line ()
   "Indent current line as ESS R code.
 Return the amount the indentation changed by."
-  (when-let ((indent (ess-calculate-indent)))
+  (when-let* ((indent (ess-calculate-indent)))
     (let ((case-fold-search nil)
           (pos (- (point-max) (point)))
           beg shift-amt)
@@ -2672,6 +2673,7 @@ state.")
     (define-key map "s<" #'beginning-of-buffer)
     (define-key map "s>" #'end-of-buffer)
     (define-key map "sa" #'ess-skip-to-help-section)
+    (define-key map "sA" #'ess-skip-to-help-section)
     (define-key map "sd" #'ess-skip-to-help-section)
     (define-key map "sD" #'ess-skip-to-help-section)
     (define-key map "st" #'ess-skip-to-help-section)
