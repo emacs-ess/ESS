@@ -1,6 +1,6 @@
 ;;; ess-help.el --- Support for viewing ESS help files  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1989-2022 Free Software Foundation, Inc.
+;; Copyright (C) 1989-2026 Free Software Foundation, Inc.
 
 ;; Author: David Smith <dsmith@stats.adelaide.edu.au>
 ;; Created: 7 Jan 1994
@@ -425,6 +425,12 @@ ESS-specific variables `ess-help-own-frame',
   (interactive "sSearch for: ")
   (ess--help-web-search-override cmd))
 
+(defun ess-help-kill-buffer ()
+  "Kill the current help buffer."
+  (interactive)
+  (kill-buffer))
+
+
 (cl-defgeneric ess--help-web-search-override (_cmd)
   "Dialect-specific override for `ess-help-web-search', which see for CMD."
   (error "Not implemented for %s" ess-dialect))
@@ -476,7 +482,7 @@ ESS-specific variables `ess-help-own-frame',
     (define-key map "p" #'ess-skip-to-previous-section)
     (define-key map "/" #'isearch-forward)
     (define-key map "x" #'ess-kill-buffer-and-go)
-    (define-key map "k" #'kill-this-buffer)
+    (define-key map "k" #'ess-help-kill-buffer)
     (define-key map "\C-c\C-s" #'ess-switch-process)
     (define-key map "\C-c\C-r" #'ess-eval-region)
     (define-key map "\C-c\M-r" #'ess-eval-region-and-go)
@@ -525,7 +531,7 @@ ESS-specific variables `ess-help-own-frame',
     ["Switch to end of ESS proc." ess-switch-to-end-of-ESS t]
     ["Switch _the_ process"	ess-switch-process t]
     "-"
-    ["Kill buffer"		kill-this-buffer t]
+    ["Kill buffer"		ess-help-kill-buffer t]
     ["Kill buffer & go"		ess-kill-buffer-and-go t]
     "-"
     ["Handy commands"		ess-handy-commands t])
