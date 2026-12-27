@@ -552,10 +552,12 @@ To be used as part of `font-lock-defaults' keywords."
                       ;; of complete expressions.
                       (if (string= (match-string 1) "in")
                           (save-excursion
-                            (goto-char (match-beginning 1))
-                            (and (ess-backward-up-list)
-                                 (forward-word -1)
-                                 (looking-at "for\\s-*(")))
+                            (let* ((ppss (syntax-ppss (match-beginning 1)))
+                                   (open (nth 1 ppss)))
+                              (when (and open (not (nth 8 ppss)) (eq (char-after open) ?\())
+                                (goto-char open)
+                                (forward-comment (- (point)))
+                                (looking-back "\\_<for" (max (point-min) (- (point) 3))))))
                         t)
                     ;; Function-like keywords: check if they are
                     ;; followed by an open paren
