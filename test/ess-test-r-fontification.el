@@ -104,8 +104,32 @@ message¶() warning¶() signalCondition¶() withCallingHandlers¶()
   :case "for (foo ¶in bar) {}"
   (should (eq (face-at-point) 'ess-keyword-face))
 
+  :case "for # comment\n  (foo ¶in bar) {}"
+  (should (eq (face-at-point) 'ess-keyword-face))
+
   :case "for foo ¶in bar {}"
-  (should (not (face-at-point))))
+  (should (not (face-at-point)))
+
+  :case "my_for (foo ¶in bar)"
+  (should (not (face-at-point)))
+
+  :case "a <- 1 # for\n(foo ¶in bar)"
+  (should (not (face-at-point)))
+
+  :case "for (foo in list(a = ¶in)) {}"
+  (should (not (face-at-point)))
+
+  :case "for (`¶in` in bar) {}"
+  (should (not (face-at-point)))
+
+  :case "foo ¶%in% bar"
+  (should (eq (face-at-point) 'ess-%op%-face))
+
+  :case "# foo ¶in bar"
+  (should (eq (face-at-point) 'font-lock-comment-face))
+
+  :case "\"foo ¶in bar\""
+  (should (eq (face-at-point) 'font-lock-string-face)))
 
 (etest-deftest ess-test-r-fontification-keywords-modifiers-test ()
   "Search list modifiers are fontified only if in function position"
