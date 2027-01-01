@@ -1,6 +1,6 @@
 ;; ess-tracebug.el --- Tracing and debugging facilities for ESS.
 
-;; Copyright (C) 2011-2026 Free Software Foundation, Inc.
+;; Copyright (C) 2011-2027 Free Software Foundation, Inc.
 ;; Author: Vitalie Spinu
 ;; Maintainer: Vitalie Spinu
 ;; Created: Oct 14 14:15:22 2010
@@ -44,7 +44,8 @@
     (require 'cl))
   (require 'cl-lib)
   (require 'tramp)
-  (require 'subr-x)
+  (require 'subr-x))
+(eval-and-compile
   (require 'ess-utils))
 (require 'comint)
 (require 'compile)
